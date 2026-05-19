@@ -1,0 +1,368 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Portal MOS PRO</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial;
+    color:white;
+    background: linear-gradient(rgba(0,0,0,0.75), rgba(0,0,0,0.9)), url("lana.jpg");
+    background-size: cover;
+}
+
+/* INTRO CINEMÁTICO */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    animation: fadeIntro 4s forwards;
+}
+
+/* ANIMACIÓN ENTRE PESTAÑAS */
+@keyframes cambioSeccion {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+        filter: blur(3px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.seccion.activa {
+    display: block;
+    animation: cambioSeccion 0.5s ease;
+}
+/* ✨ ANIMACIÓN ZOOM SUAVE AL CAMBIAR PESTAÑAS */
+.zoom-section {
+    animation: zoomIn 0.45s ease;
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+/* LOGIN */
+#login{
+    display:none;
+    height:100vh;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    background: rgba(0,0,0,0.85);
+    padding:35px;
+    border-radius:15px;
+    width:260px;
+    text-align:center;
+}
+
+.login-box label{
+    display:block;
+    text-align:left;
+    margin-top:10px;
+    font-size:13px;
+}
+
+.login-box input{
+    width:100%;
+    padding:10px;
+    margin-top:5px;
+    border:none;
+    border-radius:8px;
+}
+
+/* OJO PASSWORD */
+.pass-box{
+    position:relative;
+}
+
+.pass-box span{
+    position:absolute;
+    right:10px;
+    top:12px;
+    cursor:pointer;
+    user-select:none;
+    color:#ccc;
+}
+
+/* PORTAL */
+#portal{
+    display:none;
+}
+
+/* NAV */
+.nav{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    padding:15px;
+    background: rgba(0,0,0,0.6);
+}
+
+.nav a{
+    cursor:pointer;
+}
+
+/* SECCIONES */
+.seccion{ display:none; padding:30px; text-align:center; }
+.activa{ display:block; }
+
+/* GRID */
+.grid{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:20px;
+}
+
+.card{
+    background: rgba(0,0,0,0.45);
+    padding:18px;
+    width:240px;
+    border-radius:12px;
+}
+
+/* BOTONES */
+button{
+    margin-top:10px;
+    padding:8px 12px;
+    border:none;
+    border-radius:8px;
+    background: rgba(255,255,255,0.15);
+    color:white;
+    cursor:pointer;
+}
+
+/* TOAST */
+#toast{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background: rgba(0,0,0,0.85);
+    padding:12px 18px;
+    border-radius:10px;
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>🖤 PORTAL MOS PRO 🖤</h1>
+    <p>Cargando sistema...</p>
+</div>
+
+<!-- LOGIN -->
+<div id="login">
+    <div class="login-box">
+        <h2>Iniciar Sesión</h2>
+
+        <label>Usuario</label>
+        <input id="user">
+
+        <label>Contraseña</label>
+
+        <div class="pass-box">
+            <input id="pass" type="password">
+            <span onclick="togglePass()">👁</span>
+        </div>
+
+        <button onclick="login()">Entrar</button>
+    </div>
+</div>
+
+<!-- PORTAL -->
+<div id="portal">
+
+<div class="nav">
+    <a onclick="mostrar('inicio')">Inicio</a>
+    <a onclick="mostrar('ia')">IA</a>
+    <a onclick="mostrar('word')">Word</a>
+    <a onclick="mostrar('excel')">Excel</a>
+</div>
+
+<!-- INICIO -->
+<div id="inicio" class="seccion activa">
+<h1>✨ Bienvenida Katherine ✨</h1>
+<p>Portal académico profesional con tareas y archivos.</p>
+
+<div class="grid">
+<div class="card"><h3>📅 Notas</h3><p>Enero - Abril: 10 constante</p></div>
+<div class="card"><h3>📊 Estado</h3><p>Excelente rendimiento académico</p></div>
+<div class="card"><h3>🎯 Nivel</h3><p>Alto, estable y destacado</p></div>
+</div>
+</div>
+
+<!-- IA -->
+<div id="ia" class="seccion">
+<h2>🤖 Inteligencia Artificial</h2>
+
+<div style="max-width:850px;margin:auto;text-align:left;line-height:1.8;">
+
+<p>
+La Inteligencia Artificial (IA) es una rama de la informática que se encarga de crear sistemas capaces de realizar tareas que normalmente requieren inteligencia humana, como aprender, razonar, analizar información y tomar decisiones.
+</p>
+
+<p>
+En la actualidad, la IA se utiliza en muchísimos ámbitos como la educación, la medicina, las redes sociales, los videojuegos y los sistemas de recomendación.
+</p>
+
+<h3>📌 ¿Cómo funciona la IA?</h3>
+<p>
+La IA funciona mediante el análisis de grandes cantidades de datos. A partir de estos datos, los algoritmos aprenden patrones y mejoran su rendimiento con el tiempo sin necesidad de ser programados paso a paso. 
+</p>
+
+<h3>📌 ¿Comó se utilizo la IA para esta tarea? </h3>
+<p>En esta tarea utilicé la Inteligencia Artificial como una herramienta de apoyo para el desarrollo de un portal web educativo. La IA me ayudó a organizar la estructura del código en HTML, mejorar el diseño visual con CSS y optimizar la distribución de las secciones como Inicio, IA, Word y Excel.
+
+También fue útil para generar ideas de contenido, como las explicaciones sobre Inteligencia Artificial, y para mejorar la presentación del proyecto con animaciones, estilos modernos y efectos visuales más profesionales.
+
+Gracias al uso de la IA, pude crear un sistema más ordenado, atractivo y funcional, logrando un resultado más completo y fácil de usar, sin necesidad de hacerlo todo manualmente desde cero.
+
+En conclusión, la Inteligencia Artificial facilitó el proceso de creación, mejoró la calidad del diseño y permitió desarrollar un proyecto más profesional.
+</p>
+
+<h3>📌 Tipos de Inteligencia Artificial</h3>
+<ul>
+<li><b>IA débil:</b> Diseñada para tareas específicas como asistentes virtuales.</li>
+<li><b>IA fuerte:</b> Capaz de razonar y resolver problemas como un humano (aún en desarrollo).</li>
+<li><b>Machine Learning:</b> Aprendizaje automático a partir de datos.</li>
+<li><b>Deep Learning:</b> Redes neuronales avanzadas que imitan el cerebro humano.</li>
+</ul>
+
+<h3>📌 Ejemplos en la vida real</h3>
+<ul>
+<li>Asistentes como Siri o Google Assistant</li>
+<li>Recomendaciones de Netflix o YouTube</li>
+<li>Filtros de redes sociales</li>
+<li>Autos autónomos</li>
+<li>Traducción automática de idiomas</li>
+</ul>
+
+<h3>📌 Ventajas de la IA</h3>
+<ul>
+<li>Mayor rapidez en procesos</li>
+<li>Automatización de tareas</li>
+<li>Mejora la productividad</li>
+<li>Reduce errores humanos</li>
+</ul>
+
+<h3>📌 Desventajas</h3>
+<ul>
+<li>Dependencia tecnológica</li>
+<li>Pérdida de algunos empleos</li>
+<li>Alto costo de desarrollo</li>
+</ul>
+
+<p>
+En conclusión, la Inteligencia Artificial es una herramienta muy poderosa que está transformando el mundo moderno y seguirá evolucionando en el futuro.
+</p>
+
+</div>
+</div>
+<!-- WORD -->
+<div id="word" class="seccion">
+<h2>📄 Word</h2>
+<div class="grid">
+<div class="card"><h3>Portada</h3><button onclick="descargar('Word/doc1.docx')">Abrir</button></div>
+<div class="card"><h3>Carta</h3><button onclick="descargar('Word/doc2.docx')">Abrir</button></div>
+<div class="card"><h3>Currículum</h3><button onclick="descargar('Word/doc3.docx')">Abrir</button></div>
+<div class="card"><h3>Informe</h3><button onclick="descargar('Word/doc4.docx')">Abrir</button></div>
+<div class="card"><h3>Tabla</h3><button onclick="descargar('Word/doc5.docx')">Abrir</button></div>
+<div class="card"><h3>Imágenes</h3><button onclick="descargar('Word/doc6.docx')">Abrir</button></div>
+<div class="card"><h3>Trabajo</h3><button onclick="descargar('Word/doc7.docx')">Abrir</button></div>
+<div class="card"><h3>Creativo</h3><button onclick="descargar('Word/doc8.docx')">Abrir</button></div>
+<div class="card"><h3>Proyecto</h3><button onclick="descargar('Word/doc9.docx')">Abrir</button></div>
+<div class="card"><h3>Ensayo FINAL</h3><button onclick="descargar('Word/doc10.docx')">Abrir</button></div>
+</div>
+</div>
+
+<!-- EXCEL -->
+<div id="excel" class="seccion">
+<h2>📊 Excel</h2>
+<div class="grid">
+<div class="card"><h3>Base de datos</h3><button onclick="descargar('Excel/excel1.xlsx')">Abrir</button></div>
+<div class="card"><h3>Gráficos</h3><button onclick="descargar('Excel/excel2.xlsx')">Abrir</button></div>
+<div class="card"><h3>Fórmulas</h3><button onclick="descargar('Excel/excel3.xlsx')">Abrir</button></div>
+<div class="card"><h3>Tablas</h3><button onclick="descargar('Excel/excel4.xlsx')">Abrir</button></div>
+<div class="card"><h3>Análisis</h3><button onclick="descargar('Excel/excel5.xlsx')">Abrir</button></div>
+<div class="card"><h3>Resumen</h3><button onclick="descargar('Excel/excel6.xlsx')">Abrir</button></div>
+</div>
+</div>
+
+</div>
+
+<div id="toast">📥 Descargando archivo...</div>
+
+<script>
+
+setTimeout(()=>{
+    document.getElementById("intro").style.display="none";
+    document.getElementById("login").style.display="flex";
+},3500);
+
+function login(){
+    let u=document.getElementById("user").value;
+    let p=document.getElementById("pass").value;
+
+    if(u==="Katherine" && p==="Leon2026"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("portal").style.display="block";
+    }else{
+        alert("Incorrecto");
+    }
+}
+
+function mostrar(id){
+    document.querySelectorAll(".seccion").forEach(s=>{
+        s.classList.remove("activa", "zoom-section");
+    });
+
+    let seccion = document.getElementById(id);
+    seccion.classList.add("activa");
+
+    // reinicia animación (truco para que siempre se vea)
+    seccion.classList.remove("zoom-section");
+    void seccion.offsetWidth;
+    seccion.classList.add("zoom-section");
+}function descargar(ruta){
+    document.getElementById("toast").style.display="block";
+    setTimeout(()=>{
+        window.open(ruta,"_blank");
+        setTimeout(()=>document.getElementById("toast").style.display="none",1200);
+    },800);
+}
+
+/* OJO PASSWORD */
+function togglePass(){
+    let p=document.getElementById("pass");
+    p.type = (p.type==="password") ? "text" : "password";
+}
+
+</script>
+
+</body>
+</html>
